@@ -2,10 +2,15 @@
 
 ## Unreleased
 
-- Every limit on the builder now needs the owner's own words. The playbook, template, checker and cold read all ask for them.
-- No pause unless the owner wants one.
-- The template no longer invites exclusions, and first checks are no longer presented as the goal.
-- Build 001 records why: its package shrank what the owner asked for.
+## v0.2.0 (2026-12-19)
+
+Rebuilt as a specification for a highly capable agent. Packages from v0.1.0 need converting.
+
+- Package reduced to `AGENTS.md`, `BRIEF.md`, `requirements.csv`, `facts.csv`, `STATUS.md` and `reference/`. Cards, guide, launch page, word list, stories and owner quotes removed.
+- Benchmarks are tracked to requirement rows.
+- Every requirement carries strength, origin, starting point and acceptance check. The checker rejects constraints that come from neither the owner nor an external rule.
+- No built-in review stop or staged scope.
+- New independent audit against the original request.
 
 ## v0.1.0 (2026-12-18)
 

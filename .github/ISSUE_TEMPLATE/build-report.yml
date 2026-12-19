@@ -37,4 +37,4 @@ body:
     id: numbers
     attributes:
       label: Numbers, if you have them
-      description: Cards, requirements and words read first (the checker prints them). Share of usage spent reading and building, cards opened, questions the builder asked.
+      description: Requirements, facts and words read first (the checker prints them). Requirements passed, questions the builder asked, share of usage spent reading and building.

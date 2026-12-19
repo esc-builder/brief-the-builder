@@ -1,7 +1,16 @@
 # Status
 
-**Stage:** not started. The package is ready for the first run.
-**Done:** nothing built.
-**Next:** write `SPEC.md` and `STAGES.md`, then carry on building.
-**Problems:** none known.
-**How to resume:** read `BRIEF.md`, `GUIDE.md` and this file. No other history is needed.
+**State:** ready
+**Position:** nothing built
+**Next action:** read `BRIEF.md` and start
+**Blocked on:** none
+
+## Decisions
+
+| Decision | Reason | Replaces |
+|---|---|---|
+
+## Evidence
+
+| Requirement or scenario | Result | Revision | Evidence |
+|---|---|---|---|

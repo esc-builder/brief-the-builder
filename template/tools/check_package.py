@@ -1,18 +1,12 @@
 #!/usr/bin/env python3
-"""Checks a build package: blanks, card shape, links, requirements, and private
-details that slipped in. Standard library only. Changes nothing unless you pass
---index.
+"""Validate a build package. Standard library only; changes nothing.
 
-  python3 tools/check_package.py             check
-  python3 tools/check_package.py --index     rebuild knowledge/INDEX.md, then check
-  python3 tools/check_package.py --history   also search every past commit; run
-                                             this before you make a repo public
+  python3 tools/check_package.py             structure, coverage, links, leaks
+  python3 tools/check_package.py --history   also scan every past commit for leaks
 
-Words that only you know are private (names, places, clients) go in a file called
-.private-words, one per line. It is never committed.
-
-Exit 0 = pass, 1 = problems. Warnings don't fail. It can't tell whether a reason
-is good or a fact is true.
+Private terms go in .private-words, one per line; it must stay ignored by Git.
+Exit 0 = pass, 1 = problems. It cannot judge whether a requirement is right,
+complete or true: see PLAYBOOK.md step 7 in the kit for that.
 """
 import argparse
 import csv
@@ -22,18 +16,18 @@ import subprocess
 import sys
 from pathlib import Path
 
-KINDS = ["need", "idea", "tool", "something we built", "lesson"]
-FREEDOM = ["Fixed", "Preferred", "Open", "Look, don't copy"]
-EVIDENCE = ["tried", "happened to us", "read", "vendor's own page", "owner's words", "guess"]
-FIELDS = ["Kind", "Freedom", "Parts", "Open it when", "Checked", "Evidence"]
-SECTIONS = ["What we want", "Why", "What we know", "What you are free to change",
-            "How we would know it works", "Not known"]
-COLUMNS = ["id", "wanted", "firmness", "part", "home"]
-FIRST_READ = ["AGENTS.md", "BRIEF.md", "GUIDE.md", "STATUS.md"]
-NEEDED = FIRST_READ + ["knowledge/WORDS.md", "reference/requirements.csv"]
-CARD_BLANK = "knowledge/card-template.md"
-READ_LIMIT = 3000   # words; more than this costs the builder too much before it starts
-STALE_DAYS = 120    # a card not looked at for this long gets a warning
+NEEDED = ["AGENTS.md", "BRIEF.md", "STATUS.md", "requirements.csv", "facts.csv"]
+SECTIONS = ["Objective", "Deliverable", "Benchmarks", "System", "Critical scenarios", "Environment", "Authority", "Complete when"]
+REQ = ["id", "area", "kind", "requirement", "strength", "origin", "benchmark", "start_from", "acceptance"]
+FACT = ["id", "area", "fact", "basis", "source", "checked", "consequence"]
+ALLOWED = {
+    "kind": ["capability", "quality", "constraint"],
+    "strength": ["must", "default"],
+    "origin": ["owner", "external", "preparer"],
+    "basis": ["tested", "read", "reported", "assumed"],
+}
+READ_LIMIT = 2500   # words in the prose files read first
+STALE_DAYS = 120
 TEXT = {".md", ".csv", ".py", ".js", ".mjs", ".ts", ".json", ".sql", ".yml", ".yaml", ".toml", ".ps1", ".sh", ".txt", ".html"}
 LEAKS = {
     "a tracker number": r"(?<![\w-])(?!SHA-|UTF-|RFC-|CVE-|ISO-|CC-|GPT-|AES-|RSA-|COVID-)[A-Z]{2,6}-\d{2,}(?!\w|\.\d)",
@@ -46,21 +40,7 @@ SELF = "tools/check_package.py"
 
 
 def read(path):
-    """Text of a file. Accepts the mark some Windows programs put at the start."""
     return path.read_text(encoding="utf-8-sig")
-
-
-def head(text):
-    return dict(re.findall(r"(?m)^- \*\*([^*:]+):\*\*[ \t]*(.*?)[ \t]*$", text.split("\n## ")[0]))
-
-
-def parts(root):
-    tail = read(root / "knowledge" / "WORDS.md").partition("\n## Parts\n")[2]
-    return re.findall(r"(?m)^- \*\*([^*:]+):\*\*", tail)
-
-
-def split(value):
-    return [v.strip() for v in value.split(",") if v.strip()]
 
 
 def is_date(value):
@@ -70,15 +50,76 @@ def is_date(value):
         return False
 
 
-def agreed(value, today):
-    """Why the owner's yes doesn't count yet, or nothing."""
-    if value == "waiting":
-        return "is waiting for the owner's yes"
-    if not is_date(value):
-        return "needs 'Owner agreed' with the date (YYYY-MM-DD), or 'waiting'"
-    if datetime.date.fromisoformat(value) > today + datetime.timedelta(days=1):
-        return "has an 'Owner agreed' date in the future"
-    return ""
+def section(text, name):
+    found = re.search(rf"(?ms)^## {re.escape(name)}[ \t]*\n(.*?)(?=^## |\Z)", text)
+    return found.group(1).strip() if found else ""
+
+
+def first_column(block):
+    """First cell of each body row in the first Markdown table of a section."""
+    rows = [line for line in block.splitlines() if line.startswith("|")]
+    cells = [line.strip("|").split("|")[0].strip() for line in rows[2:]]
+    return [re.sub(r"\[([^\]]+)\]\([^)]*\)", r"\1", c) for c in cells if c]
+
+
+def split(value):
+    return [v.strip() for v in value.split(";") if v.strip() and v.strip() != "-"]
+
+
+def table(root, name, columns, prefix):
+    """Rows as dicts, plus structural problems."""
+    try:
+        rows = list(csv.reader(read(root / name).splitlines()))
+    except UnicodeDecodeError:
+        return [], []   # reported with the other files
+    if not rows or rows[0] != columns:
+        return [], [f"{name}: the header must be {','.join(columns)}"]
+    out, bad, seen = [], [], set()
+    for n, r in enumerate(rows[1:], 2):
+        if len(r) != len(columns) or not all(c.strip() for c in r):
+            bad.append(f"{name}:{n}: needs {len(columns)} filled columns; use - for none")
+            continue
+        row = dict(zip(columns, (c.strip() for c in r)), line=n)
+        if row["id"] in seen or not re.fullmatch(prefix + r"\d{3}", row["id"]):
+            bad.append(f"{name}:{n}: ids look like {prefix}001 and are used once")
+        seen.add(row["id"])
+        bad += [f"{name}:{n}: {c} must be one of: {', '.join(ok)}" for c, ok in ALLOWED.items() if c in row and row[c] not in ok]
+        out.append(row)
+    return out, bad + ([] if out else [f"{name}: no rows"])
+
+
+def check_requirements(reqs, areas, benchmarks):
+    bad = []
+    for r in reqs:
+        where = f"requirements.csv:{r['line']}"
+        if r["origin"] == "preparer" and r["kind"] == "constraint":
+            bad.append(f"{where}: a constraint comes from the owner or an external rule. Remove it, or get it decided")
+        elif r["origin"] == "preparer" and r["strength"] == "must":
+            bad.append(f"{where}: a preparer's own requirement can only be 'default'")
+        if r["area"] not in areas:
+            bad.append(f"{where}: area '{r['area']}' is not in BRIEF.md, System")
+        bad += [f"{where}: benchmark '{b}' is not in BRIEF.md, Benchmarks" for b in split(r["benchmark"]) if b not in benchmarks]
+        if r["acceptance"].lower() == r["requirement"].lower() or r["acceptance"] == "-":
+            bad.append(f"{where}: acceptance must be a check, not a repeat")
+    bad += [f"BRIEF.md: area '{a}' has no requirement" for a in areas if a not in {r["area"] for r in reqs}]
+    used = {b for r in reqs for b in split(r["benchmark"])}
+    bad += [f"BRIEF.md: benchmark '{b}' has no requirement, so its parity is untracked" for b in benchmarks if b not in used]
+    return bad
+
+
+def check_facts(facts, areas, today):
+    bad, warn = [], []
+    for f in facts:
+        where = f"facts.csv:{f['line']}"
+        if f["area"] != "all" and f["area"] not in areas:
+            bad.append(f"{where}: area '{f['area']}' is not in BRIEF.md, System")
+        if not is_date(f["checked"]):
+            bad.append(f"{where}: checked must be a date (YYYY-MM-DD)")
+        elif (today - datetime.date.fromisoformat(f["checked"])).days > STALE_DAYS:
+            warn.append(f"{where}: last checked {f['checked']}; verify again")
+        if f["source"] == "-" and f["basis"] != "assumed":
+            bad.append(f"{where}: basis '{f['basis']}' needs a source")
+    return bad, warn
 
 
 def leak_patterns(root):
@@ -91,73 +132,6 @@ def leak_patterns(root):
     return rules
 
 
-def check_card(text, names, today):
-    bad, f = [], head(text)
-    if not re.match(r"# \S", text):
-        bad.append("needs '# ' and a plain name on the first line")
-    bad += [f"'{x}' is missing" for x in FIELDS if not f.get(x)]
-    if f.get("Kind") and f["Kind"] not in KINDS:
-        bad.append(f"'Kind' must be one of: {', '.join(KINDS)}")
-    if f.get("Freedom") and f["Freedom"] not in FREEDOM:
-        bad.append(f"'Freedom' must be one of: {'; '.join(FREEDOM)}")
-    if f.get("Freedom") == "Fixed" and agreed(f.get("Owner agreed", ""), today):
-        bad.append("this Fixed card " + agreed(f.get("Owner agreed", ""), today))
-    if f.get("Freedom") == "Fixed" and "owner's words" not in split(f.get("Evidence", "")):
-        bad.append("a Fixed card needs 'owner's words' as evidence. If they didn't say it, make it Preferred or Open")
-    if f.get("Freedom") != "Fixed" and "Owner agreed" in f:
-        bad.append("'Owner agreed' is only for Fixed cards")
-    if f.get("Parts") and set(split(f["Parts"])) - set(names):
-        bad.append(f"'Parts' may only use the names in knowledge/WORDS.md: {', '.join(names)}")
-    if f.get("Checked") and not is_date(f["Checked"]):
-        bad.append("'Checked' must be a date (YYYY-MM-DD)")
-    if f.get("Evidence") and set(split(f["Evidence"])) - set(EVIDENCE):
-        bad.append(f"'Evidence' must use: {', '.join(EVIDENCE)}")
-    blocks = {p.partition("\n")[0].strip(): p.partition("\n")[2].strip() for p in re.split(r"(?m)^## ", text)[1:]}
-    bad += [f"'{s}' is missing or empty" for s in SECTIONS if not blocks.get(s)]
-    return bad
-
-
-def index_text(root):
-    rows = []
-    for p in (root / "knowledge" / "cards").glob("*.md"):
-        t = read(p)
-        f = head(t)
-        rows.append(((FREEDOM + [f.get("Freedom")]).index(f.get("Freedom")), p.name, t.split("\n", 1)[0][2:], f))
-    out = ["# Cards", "", "Built by `python3 tools/check_package.py --index`. Open the cards for the part you are on.", "",
-           "| Card | How free you are | Parts | Open it when |", "|---|---|---|---|"]
-    out += [f"| [{title}](cards/{name}) | {f.get('Freedom')} | {f.get('Parts')} | {f.get('Open it when')} |"
-            for _, name, title, f in sorted(rows, key=lambda r: r[:2])]
-    return "\n".join(out) + "\n"
-
-
-def check_requirements(root, names):
-    out, seen = [], set()
-    try:
-        rows = list(csv.reader(read(root / "reference" / "requirements.csv").splitlines()))
-    except UnicodeDecodeError:
-        return [], 0    # reported with the other files
-    if not rows or rows[0] != COLUMNS:
-        return [f"requirements.csv: the first line must be {','.join(COLUMNS)}"], 0
-    for n, r in enumerate(rows[1:], 2):
-        where = f"requirements.csv:{n}"
-        if len(r) != 5 or not all(c.strip() for c in r):
-            out.append(f"{where}: needs five filled columns")
-            continue
-        rid, _, firm, part, home = r
-        if rid in seen or not re.fullmatch(r"R\d{2,3}", rid):
-            out.append(f"{where}: ids look like R01 and are used once")
-        seen.add(rid)
-        if firm not in FREEDOM:
-            out.append(f"{where}: firmness must be one of: {'; '.join(FREEDOM)}")
-        if set(split(part)) - set(names):
-            out.append(f"{where}: part must use the names in knowledge/WORDS.md")
-        if not (root / home).is_file():
-            out.append(f"{where}: its home {home} does not exist")
-        elif firm == "Fixed" and home.startswith("knowledge/cards/") and head(read(root / home)).get("Freedom") != "Fixed":
-            out.append(f"{where}: Fixed here, but its card is not")
-    return out, len(rows) - 1
-
-
 def files(root):
     """Files that could be committed. Falls back to every file outside .git."""
     got = subprocess.run(["git", "-C", str(root), "ls-files", "-co", "--exclude-standard", "-z", "."],
@@ -167,6 +141,34 @@ def files(root):
     else:
         found = [p for p in root.rglob("*") if ".git" not in p.relative_to(root).parts and p.name != ".private-words"]
     return sorted(p for p in found if p.is_file())
+
+
+def check_files(root, rules):
+    out = []
+    for p in files(root):
+        rel = p.relative_to(root).as_posix()
+        if p.name == ".private-words":
+            out.append(f"{rel}: would be committed; add it to .gitignore")
+        if p.name == ".env" or p.name.startswith(".env.") and "example" not in p.name:
+            out.append(f"{rel}: files like this hold secrets; add it to .gitignore")
+        if p.suffix not in TEXT or rel == SELF:
+            continue
+        try:
+            text = read(p)
+        except UnicodeDecodeError:
+            out.append(f"{rel}: save it as UTF-8 text")
+            continue
+        for n, line in enumerate(text.splitlines(), 1):
+            out += [f"{rel}:{n}: holds {what}" for what, rx in rules.items() if rx.search(line)]
+        blanks = len(re.findall(r"\[\[fill:", text))
+        if blanks:
+            out.append(f"{rel}: {blanks} blank(s) still to fill; search for '[[fill:'")
+        if p.suffix == ".md":
+            for link in re.findall(r"\]\(([^)\s]+)\)", text):
+                target = link.split("#")[0]
+                if target and "://" not in link and not link.startswith("mailto:") and not (p.parent / target).exists():
+                    out.append(f"{rel}: broken link {link}")
+    return out
 
 
 def check_history(root, rules):
@@ -181,8 +183,7 @@ def check_history(root, rules):
             commit = line[7:]
         elif line.startswith("author-line "):
             if mail.search(line):
-                out.add("history: commits carry their author's own email address. On GitHub, switch on 'Keep my email addresses private', "
-                        "use the address it gives you, and start the history again before you make this public")
+                out.add("history: commits carry a personal author address. Use a GitHub noreply address and rewrite the history before publishing")
         elif line.startswith("+++ "):
             name = line[4:].removeprefix("b/")
         elif line.startswith("-") or name.endswith(SELF) and line.startswith("+"):
@@ -194,86 +195,36 @@ def check_history(root, rules):
 
 
 def check(root, history=False, today=None):
-    """Returns problems, warnings, number of cards, number of requirements."""
+    """Returns problems, warnings and counts."""
     today = today or datetime.date.today()
     missing = [f"{f}: this file is missing" for f in NEEDED if not (root / f).is_file()]
     if missing:
-        return missing, [], 0, 0
-    problems, warnings, names = [], [], parts(root)
-    if not names:
-        problems.append("knowledge/WORDS.md: list at least one part under '## Parts'")
-    rules = leak_patterns(root)
-    guide = read(root / "GUIDE.md")
-    cards = sorted((root / "knowledge" / "cards").glob("*.md"))
-    if not cards:
-        problems.append("knowledge/cards: no cards yet")
-    for p in cards:
-        rel, text = p.relative_to(root).as_posix(), read(p)
-        problems += [f"{rel}: {b}" for b in check_card(text, names, today)]
-        f = head(text)
-        if f.get("Freedom") == "Fixed" and rel not in guide:
-            problems.append(f"{rel}: a Fixed card must be linked from GUIDE.md, so nobody misses it")
-        if is_date(f.get("Checked", "")) and (today - datetime.date.fromisoformat(f["Checked"])).days > STALE_DAYS:
-            warnings.append(f"{rel}: last checked {f['Checked']}; look at its facts again")
-    for p in files(root):
-        rel = p.relative_to(root).as_posix()
-        if p.name == ".private-words":
-            problems.append(f"{rel}: would be committed; add it to .gitignore")
-        if p.name == ".env" or p.name.startswith(".env.") and "example" not in p.name:
-            problems.append(f"{rel}: files like this hold secrets; add it to .gitignore")
-        if p.suffix not in TEXT:
-            continue
-        try:
-            text = read(p)
-        except UnicodeDecodeError:
-            problems.append(f"{rel}: save it as UTF-8 text")
-            continue
-        if rel != SELF:
-            for n, line in enumerate(text.splitlines(), 1):
-                problems += [f"{rel}:{n}: holds {what}" for what, rx in rules.items() if rx.search(line)]
-            blanks = len(re.findall(r"\[\[fill:", text))
-            if blanks and rel != CARD_BLANK:
-                problems.append(f"{rel}: {blanks} blank(s) still to fill; search for '[[fill:'")
-        if p.suffix == ".md":
-            for link in re.findall(r"\]\(([^)\s]+)\)", text):
-                target = link.split("#")[0]
-                if target and "://" not in link and not link.startswith("mailto:") and not (p.parent / target).exists():
-                    problems.append(f"{rel}: broken link {link}")
-    more, reqs = check_requirements(root, names)
-    problems += more
-    index = root / "knowledge" / "INDEX.md"
-    if not index.is_file() or read(index) != index_text(root):
-        problems.append("knowledge/INDEX.md is out of date: run with --index")
-    words = first_words(root)
-    brief = re.search(r"(?m)^\*\*Owner agreed to this brief:\*\*[ \t]*(.*?)[ \t]*$", read(root / "BRIEF.md"))
-    if agreed(brief.group(1) if brief else "", today):
-        problems.append("BRIEF.md: the line 'Owner agreed to this brief' " + agreed(brief.group(1) if brief else "", today))
-    if "package being prepared" in read(root / "STATUS.md"):
-        warnings.append("STATUS.md still says the package is being prepared; change it when the launch list is done")
+        return missing, [], {}
+    rules, brief = leak_patterns(root), read(root / "BRIEF.md")
+    problems = [f"BRIEF.md: section '{s}' is missing or empty" for s in SECTIONS if not section(brief, s)]
+    areas, benchmarks = first_column(section(brief, "System")), first_column(section(brief, "Benchmarks"))
+    reqs, bad = table(root, "requirements.csv", REQ, "R")
+    problems += bad + check_requirements(reqs, areas, benchmarks)
+    facts, bad = table(root, "facts.csv", FACT, "F")
+    more, warnings = check_facts(facts, areas, today)
+    problems += bad + more + check_files(root, rules)
+    words = sum(len(read(root / f).split()) for f in NEEDED if f.endswith(".md"))
     if words > READ_LIMIT:
-        warnings.append(f"the files read first hold {words} words; aim for under {READ_LIMIT} and move detail into cards")
+        warnings.append(f"AGENTS, BRIEF and STATUS hold {words} words; move detail into the tables or reference/")
     if history:
         problems += check_history(root, rules)
-    return problems, warnings, len(cards), reqs
-
-
-def first_words(root):
-    return sum(len(read(root / f).split()) for f in FIRST_READ if (root / f).is_file())
+    return problems, warnings, {"requirements": len(reqs), "must": sum(r["strength"] == "must" for r in reqs), "facts": len(facts), "words": words}
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description="Check a build package.")
-    ap.add_argument("folder", nargs="?", default=Path(__file__).resolve().parents[1], type=Path, help="the package (default: this one)")
-    ap.add_argument("--index", action="store_true", help="rebuild knowledge/INDEX.md first")
-    ap.add_argument("--history", action="store_true", help="also search past commits for private details")
+    ap = argparse.ArgumentParser(description="Validate a build package.")
+    ap.add_argument("folder", nargs="?", default=Path(__file__).resolve().parents[1], type=Path)
+    ap.add_argument("--history", action="store_true", help="also scan past commits")
     args = ap.parse_args(argv)
-    root = args.folder.resolve()
-    if args.index:
-        (root / "knowledge" / "INDEX.md").write_text(index_text(root), encoding="utf-8", newline="\n")
-    problems, warnings, cards, reqs = check(root, args.history)
+    problems, warnings, counts = check(args.folder.resolve(), args.history)
     for line in ["PROBLEM " + p for p in problems] + ["warning " + w for w in warnings]:
         print(line)
-    print(f"{cards} cards, {reqs} requirements, {first_words(root)} words read first, {len(problems)} problems, {len(warnings)} warnings.")
+    print(", ".join(f"{k}: {v}" for k, v in {**counts, "problems": len(problems), "warnings": len(warnings)}.items()))
     return 1 if problems else 0
 
 

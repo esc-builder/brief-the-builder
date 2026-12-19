@@ -1,0 +1,2 @@
+id,area,kind,requirement,strength,origin,benchmark,start_from,acceptance
+R001,[[fill: area]],capability,[[fill: one behaviour the product has]],must,owner,[[fill: products that have it or -]],[[fill: code or design to start from or -]],[[fill: observable check another design could also pass]]

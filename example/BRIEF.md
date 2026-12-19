@@ -1,36 +1,65 @@
-# Receipt Namer
+# Clipstack
 
-**Goal:** A command-line tool that renames scanned receipts so the owner can find them: date, shop and total in the file name. It works on a folder, on the owner's own computer, and never loses a scan. Today the owner renames about forty files by hand each month.
+## Objective
 
-**Owner agreed to this brief:** 2026-12-18
+A Windows clipboard manager that captures everything copied, finds and pastes any past item in under two seconds from the keyboard, and syncs between the owner's computers without a third-party service. It replaces Ditto, CopyQ and Windows clipboard history for daily use.
 
-**What it should feel like to use:** The owner scans a month of receipts into a folder and runs one command. A list appears: each old name beside the new one, with a question mark where the tool isn't sure. They fix two lines, say yes, and the files are renamed. A week later they notice a wrong date, run undo, and have the old names back.
+## Deliverable
 
-**The parts and how they connect:** a sketch to show what is meant. Change it if you have a better one.
+| Artifact | Form | Runs on |
+|---|---|---|
+| Desktop application | Per-user installer and portable archive | Windows 11 x64 and ARM64 |
+| Command-line client | `clipstack` executable, installed with the application | Same |
 
-| Part | What it is for | State today | Must work without |
+## Benchmarks
+
+Products this must match or exceed. Every name here appears in the `benchmark` column of `requirements.csv`.
+
+| Product | Use as | Source and version | Licence |
 |---|---|---|---|
-| reading | Finds date, shop and total in a scan | Not built | The internet |
-| naming | Makes a safe file name from them | Not built | reading |
-| renaming | Shows the plan, renames, undoes | Not built | reading |
+| [Ditto](https://github.com/sabrogden/Ditto) | Parity: capture, paste, groups, network sharing | `a80fd35` | GPL-3.0. Behaviour reference; code would set the product's licence |
+| [CopyQ](https://github.com/hluk/CopyQ) | Parity: editing, tags, scripting, command line | `3d827a8` | GPL-3.0. Same |
+| Windows clipboard history | Parity: instant access, pinning | Windows 11 | Closed |
 
-**First test jobs, named by the owner:** rename a folder of five receipts; undo it.
+## System
 
-**Left out, in the owner's words:** "I don't need a window or a web page, and it shouldn't do my expenses or send anything to the bookkeeper."
+| Area | Responsibility | Interfaces |
+|---|---|---|
+| capture | Detect and store every clipboard change with its formats and source application | Win32 clipboard |
+| store | Persist, index, deduplicate, expire, encrypt | Used by all areas |
+| picker | Search, preview, edit and paste | Global hotkey, tray |
+| automation | Commands and scripts over items | Command-line client |
+| sync | Exchange items between paired computers | Encrypted peer connection on the local network |
+| lifecycle | Install, update, migrate, remove | Windows installer conventions |
 
-**Done when:**
+## Critical scenarios
 
-| # | What must be true | How to prove it | Needs the owner? |
+End-to-end sequences that must pass on the delivered artifact.
+
+| ID | Precondition | Sequence | Expected state |
 |---|---|---|---|
-| 1 | The owner uses it for a real month of receipts and accepts it | They say so after using it | yes |
-| 2 | On 20 made-up receipts, it gets the date and total right on at least 18, and marks the rest as unsure | A test that counts right, wrong and unsure. A wrong answer not marked unsure is a failure | no |
-| 3 | Things that go wrong are handled: two receipts with the same name, a stop halfway, a file that isn't a receipt | A test for each. Nothing uncertain is reported as done | no |
-| 4 | An agent that sees only this repository can say what it is, build it, test it and use it | Start one with no history and check its work | no |
+| S1 | 50,000 stored items, text editor focused | Hotkey, type a fragment of a three-month-old item, Enter | Item pasted in the editor within 2 s of the hotkey; the previous clipboard content is restored |
+| S2 | Two paired computers, the second asleep | Copy an image and formatted text on the first, kill its process during transfer, restart both | Both items present once on each computer, formats intact |
+| S3 | Password manager marks its copy as excluded | Copy the password, then search for it on both computers and in the database file | No trace in any of them |
 
-**Your job:**
-1. Read this and `GUIDE.md`.
-2. Write `SPEC.md`: the design you chose and why, the interfaces, and a check for each part.
-3. Write `STAGES.md`: your build order. Each stage is useful by itself, ends with everything working, and can be undone. Put something the owner can use early.
-4. Build it stage by stage, to the end.
+## Environment
 
-You own the spec and the stages. Don't shrink the goal to make a stage easier.
+| Item | State |
+|---|---|
+| Build machine | Windows 11 x64; Git, Python 3.12 and Visual Studio 2022 Build Tools present; project-local tools may be installed |
+| Runtime target | The build machine, and a second Windows 11 computer on the same network |
+| Existing assets | None |
+| Test resources | Generated items only; a stub that copies with the exclusion formats |
+
+## Authority
+
+Granted: read and change this repository, install project-local dependencies, run builds and tests, open and merge pull requests.
+Also granted: install and remove the application on both computers, and control the mouse and keyboard during tests.
+
+Requires a human decision: spending beyond a grant; credentials or account access; changes outside this repository that are not granted; publishing; deleting data you did not create; changing a `must` requirement.
+
+## Complete when
+
+1. Every `must` row passes its acceptance check on the deliverable, not only in a development build.
+2. Every critical scenario passes on the runtime target.
+3. A fresh agent can build, test and run the product from this repository alone.

@@ -1,0 +1,18 @@
+id,area,kind,requirement,strength,origin,benchmark,start_from,acceptance
+R001,capture,capability,"Store every clipboard change in all its formats, with time and source application",must,owner,Ditto; CopyQ,-,"Copy text, HTML, an image and files from four applications; each pastes back byte-identical in every original format"
+R002,capture,constraint,Never store or sync content marked with the Windows exclusion formats,must,external,Ditto,-,S3 passes; a search of the database and logs for the test string finds nothing
+R003,capture,capability,"Ignore chosen applications, windows and text patterns",must,owner,Ditto; CopyQ,-,Add each rule type; matching copies are absent and others are stored
+R004,store,capability,"Keep history across restarts with limits by count, age and size, set by the user",must,owner,Ditto; CopyQ; Windows clipboard history,SQLite,"Set each limit, exceed it and restart; only unpinned items beyond it are gone"
+R005,store,quality,"Search 50,000 items with results updating within 50 ms of a keystroke at the 95th percentile",must,owner,-,SQLite full-text search,Automated run of 500 recorded queries on the build machine
+R006,store,quality,Survive process kill or power loss without losing committed items or corrupting the store,must,owner,-,-,Kill the process at 200 random points during writes; integrity check passes and no committed item is missing
+R007,store,capability,"Encrypt the database at rest, with the key held by Windows",default,owner,CopyQ,Windows DPAPI,The database file holds no stored text in clear; another Windows account can't open it
+R008,picker,capability,"Open by hotkey, search by text, regular expression, type, tag, date and source, and paste with Enter",must,owner,Ditto; CopyQ; Windows clipboard history,-,S1 passes; each filter returns exactly the expected seeded items
+R009,picker,capability,"Paste as plain text, paste several items joined, and edit an item before pasting",must,owner,Ditto; CopyQ,-,Each is done by keyboard alone in two applications and the result is read back
+R010,picker,capability,"Pin, tag and group items, with notes",must,owner,Ditto; CopyQ; Windows clipboard history,-,"Attributes survive restart and sync, and filter correctly"
+R011,picker,quality,"Fully usable by keyboard and screen reader, at 200% scaling, in light and dark",must,owner,-,-,Accessibility Insights reports no failures; every command runs without a mouse
+R012,automation,capability,"List, search, read, add, edit and delete items from the command line with JSON output",must,owner,CopyQ,-,A script performs each operation and compares the JSON with the picker
+R013,automation,capability,Run user commands on matching items automatically or from a menu,must,owner,CopyQ,-,A rule that cleans tracking parameters from URLs runs on capture; a failing command leaves the item unchanged
+R014,sync,capability,"Pair computers with a code and sync items, pins, tags and deletions both ways",must,owner,Ditto,-,S2 passes; a deletion on either side reaches the other after both were offline
+R015,sync,constraint,Content is never sent to a server outside the owner's computers,must,owner,-,-,Packet capture during S2 shows traffic only between the paired computers
+R016,lifecycle,capability,"Install without administrator rights, start with Windows, update in place, remove completely",must,owner,Ditto; CopyQ,-,"Install, update over the previous version, remove; history survives the update and nothing remains after removal"
+R017,lifecycle,capability,Import history from Ditto and CopyQ,default,preparer,-,-,Imported counts and formats match a seeded source

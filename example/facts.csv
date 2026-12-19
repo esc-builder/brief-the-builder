@@ -1,0 +1,6 @@
+id,area,fact,basis,source,checked,consequence
+F001,capture,"Three registered formats control history and sync: ExcludeClipboardContentFromMonitorProcessing blocks both; CanIncludeInClipboardHistory and CanUploadToCloudClipboard hold a DWORD, where 0 blocks history or sync",read,https://learn.microsoft.com/en-us/windows/win32/dataxchg/clipboard-formats,2026-12-19,"Check all three before reading content, and keep history and sync decisions separate"
+F002,capture,Ditto also honours an older format named Clipboard Viewer Ignore,read,https://github.com/sabrogden/Ditto/blob/a80fd35/src/CP_Main.cpp#L171,2026-12-19,Check it too; older password tools may set only this one
+F003,picker,"Windows clipboard history holds 25 items of up to 4 MB, limited to text, HTML and bitmaps, and clears unpinned items at restart",read,https://support.microsoft.com/en-us/windows/using-the-clipboard-30375039-ce71-9fe4-5b30-21b7aab6b13f,2026-12-19,Parity with it is the floor; the Ditto and CopyQ rows set the bar
+F004,all,Ditto and CopyQ are both GPL-3.0,read,https://github.com/hluk/CopyQ/blob/3d827a8/LICENSE,2026-12-19,Reusing their code makes the product GPL-3.0; decide once and record it
+F005,sync,Both test computers accept inbound connections on the private network profile,assumed,-,2026-12-19,Probe before choosing a transport; have an outbound-only fallback

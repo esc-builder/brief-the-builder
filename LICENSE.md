@@ -3,7 +3,7 @@
 | Part | Licence | In short |
 |---|---|---|
 | `template/` | MIT No Attribution (MIT-0) | Use it for anything. No credit needed |
-| `tools/`, `skills/`, `prompts/`, `.github/` | MIT | Use it for anything. Keep the notice |
+| `tools/`, `skills/`, `.github/` | MIT | Use it for anything. Keep the notice |
 | Everything else | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/legalcode) | Use and change it. Credit "Outside In" |
 
 What you write in your own copy of the template is yours. These licences give no rights to other projects' names, marks or material mentioned here.
@@ -27,7 +27,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
-## MIT (`tools/`, `skills/`, `prompts/`, `.github/`)
+## MIT (`tools/`, `skills/`, `.github/`)
 
 Copyright (c) 2026 Outside In
 

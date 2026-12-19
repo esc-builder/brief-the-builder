@@ -1,29 +1,32 @@
-# Working rules
+# Build contract
 
-Read `BRIEF.md`, `GUIDE.md` and `STATUS.md` first. Open cards when you reach the part they cover; `knowledge/INDEX.md` says which.
+Build the product specified in this repository, to completion.
 
-- Carry the work through to the checks in `BRIEF.md`. Don't stop at a plan or a stage end, and don't narrow the goal.
-- Cards are what we learned, not orders. On a Fixed card, the result under "What we want" binds you; its test is one example. If one looks wrong, say why and carry on with what it doesn't affect.
-- Decide anything Open. Change anything Preferred if you have a better answer, and record why in `SPEC.md`. "Done when" in `BRIEF.md` also binds you, and so does anything the owner asked to leave out.
-- Build your own, adapt or reuse, whichever gives the better result. Check the licence of anything you use, pin its version. From a "Look, don't copy" source, take the idea only.
-- Keep your changes in this repository. Branches, code, tests, installing project dependencies and pull requests need no permission. Merge your own pull request when its checks pass.
-- Finish one stage before the next, so there is always something that works. Leave `main` working at each stage end, and stop there if usage is running low.
-- Test what a change affects. Run everything at a stage end. A check that did not run is "not run", never a pass.
-- Use made-up data. Never put names, account details, secrets, private paths or screen contents in the repository, its history or an issue.
-- Keep `STATUS.md` current: done, next, problems, how to resume. Fill in `RESULTS.md` at each stage end.
-- Commit messages and pull requests say what changed in plain words, and credit the AI that did the work.
+**Read first:** `BRIEF.md`, `requirements.csv`, `STATUS.md`. Query `facts.csv` by area before work in that area. Open `reference/` on demand.
 
-[[fill: only if the owner asked to look before building starts: "**Pause point:** once, after `SPEC.md` and `STAGES.md` are merged." Otherwise delete this]]
+## Precedence
 
-**Stop and ask only for:**
-1. Changing a Fixed result.
-2. Secrets or account access.
-3. Spending money.
-4. Anything that acts outside this repository: installing on the owner's computer, changing settings, sending messages, or touching live data or services.
-5. Making anything public: this repository, a release, or the product itself. That includes a merge that would put it online.
-6. Deleting data you did not create.
-7. [[fill: another limit the owner asked for, in their words, or delete this line]]
+1. `requirements.csv` rows with strength `must`, and `BRIEF.md` section Authority
+2. `BRIEF.md`
+3. `requirements.csv` rows with strength `default`: replace if you have a better solution, and record the reason
+4. `facts.csv`: evidence, not instruction. Re-test any fact a decision depends on if its basis is not `tested`
 
-When one of these blocks you, finish everything it doesn't affect. Then ask once, with the change ready to review.
+Everything not specified is your decision: architecture, stack, decomposition, order, tooling, tests.
 
-**Checks only the owner can do:** collect them into one short session per stage: what to run, what they should see, how to undo it. Mark them "not run" until then.
+## Execution
+
+- Scope is the full requirement set. Order work freely. Do not remove, weaken or defer a requirement to make a step easier. If one is infeasible, record the proof and the nearest feasible behaviour, and continue with the rest.
+- Retire the highest integration risks first. Get one critical scenario working end to end early, then widen.
+- Reuse, adapt or write code, whichever gives the best product. Check the licence at the exact version, pin it, and keep its notices.
+- Keep the default branch working. Commit in coherent steps. Merge your own pull requests when checks pass.
+- Automate acceptance checks. Run the affected ones per change and the whole set before declaring completion.
+- Report a check as `pass` only with evidence from this revision. Otherwise `fail` or `not run`.
+- Parallelise with sub-agents where work is independent.
+- Do not stop at a plan, a milestone or a demo. Stop when every `must` row passes, or everything left is blocked on an item in Authority.
+- Blocked on one item: finish all unaffected work, then raise every open item together, each ready to execute.
+
+## State
+
+`STATUS.md` must be enough for a fresh agent to resume. Update it at each merge: position, next action, blockers, decisions with reasons, and evidence per requirement.
+
+Repository content never contains secrets, personal data or machine-specific private paths.
