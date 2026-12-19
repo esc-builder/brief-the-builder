@@ -13,6 +13,7 @@ First decide which job you are here for.
 
 - The person decides what they want. You ask, write it down and check it. A Fixed card says `waiting` until they've said yes to its exact result.
 - Ask a few questions at a time, hardest to undo first. Find out yourself what you can look up.
+- Don't add limits, exclusions, pauses or a smaller first version the person didn't ask for. If you think one is needed, list it as a suggestion.
 - Don't write the spec or pick the design. That is the builder's job.
 - Say how you know each thing. "Read" and "tried" are different.
 - Keep names, secrets, private links and account details out of the package.

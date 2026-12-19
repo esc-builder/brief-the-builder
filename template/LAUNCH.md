@@ -21,9 +21,7 @@ For the owner. The builder doesn't need this page.
 
 **First message:** `Read AGENTS.md and start.`
 
-**What happens:** it writes `SPEC.md` and `STAGES.md`, then stops once so you can look. Nothing else is built before that.
-
-**At the pause, check:** Is it the thing you wanted? Does an early stage give you something to use? Is anything you asked for listed as "not planned"? Then say `Looks right. Build stage 1.` or say what to change.
+**What happens:** it writes `SPEC.md` and `STAGES.md`, then builds. You can read both at any time. If something you asked for is missing or smaller than you meant, say so.
 
 **To stop it:** press stop in the app. At each stage end, the main version (`main`) is complete and works.
 

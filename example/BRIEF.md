@@ -16,7 +16,7 @@
 
 **First test jobs, named by the owner:** rename a folder of five receipts; undo it.
 
-**Not in this build:** a window or web page, expense reports, sending anything to a bookkeeping service.
+**Left out, in the owner's words:** "I don't need a window or a web page, and it shouldn't do my expenses or send anything to the bookkeeper."
 
 **Done when:**
 
@@ -31,7 +31,6 @@
 1. Read this and `GUIDE.md`.
 2. Write `SPEC.md`: the design you chose and why, the interfaces, and a check for each part.
 3. Write `STAGES.md`: your build order. Each stage is useful by itself, ends with everything working, and can be undone. Put something the owner can use early.
-4. Pause once for the owner to look.
-5. Build stage by stage.
+4. Build it stage by stage, to the end.
 
-You own the spec and the stages.
+You own the spec and the stages. Don't shrink the goal to make a stage easier.

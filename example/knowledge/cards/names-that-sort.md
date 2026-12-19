@@ -21,7 +21,7 @@ The owner looks for receipts by month first, then by shop.
 
 ## What you are free to change
 
-The exact shape. Show the owner three at the pause.
+The exact shape. Pick one and show the owner three real examples in the results.
 
 ## How we would know it works
 

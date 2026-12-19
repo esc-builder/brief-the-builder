@@ -30,4 +30,4 @@ Make a folder where two receipts get the same name. Stop the tool halfway. Count
 
 ## Not known
 
-Whether the owner's folder is synced to a cloud drive, which can make renames slow or repeat them. Ask at the pause.
+Whether the owner's folder is synced to a cloud drive, which can make renames slow or repeat them. Make it safe either way.

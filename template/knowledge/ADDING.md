@@ -13,7 +13,7 @@ One card per idea, about one screen. Copy `card-template.md` into `cards/` with 
 
 | Freedom | Use it only when |
 |---|---|
-| Fixed | The owner said so, or breaking it harms safety, data or money. Only the result is fixed, never the method |
+| Fixed | The owner said so, in their own words. Your own worry about safety, data or money goes in as a suggestion until they agree. Only the result is fixed, never the method |
 | Preferred | We tried one way, have strong evidence for it, or the owner likes it this way, and a better way may exist |
 | Open | We have a maker's claim, a guess or nothing. Use this when unsure |
 | Look, don't copy | We like the result, but the licence or terms forbid using it |

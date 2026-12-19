@@ -102,6 +102,8 @@ def check_card(text, names, today):
         bad.append(f"'Freedom' must be one of: {'; '.join(FREEDOM)}")
     if f.get("Freedom") == "Fixed" and agreed(f.get("Owner agreed", ""), today):
         bad.append("this Fixed card " + agreed(f.get("Owner agreed", ""), today))
+    if f.get("Freedom") == "Fixed" and "owner's words" not in split(f.get("Evidence", "")):
+        bad.append("a Fixed card needs 'owner's words' as evidence. If they didn't say it, make it Preferred or Open")
     if f.get("Freedom") != "Fixed" and "Owner agreed" in f:
         bad.append("'Owner agreed' is only for Fixed cards")
     if f.get("Parts") and set(split(f["Parts"])) - set(names):
