@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 
 TEMPLATE = Path(__file__).resolve().parents[1] / "template"
-NAME = "[[fill: project name]]"
+NAME = "[[fill: product name]]"
 VERSION = "KIT_VERSION"
 
 
@@ -37,14 +37,13 @@ def make(target, name=None):
             new = text.replace(VERSION, kit_version()).replace(NAME, name or NAME)
             if new != text:
                 to.write_text(new, encoding="utf-8", newline="\n")
-    (target / "knowledge" / "cards").mkdir(parents=True, exist_ok=True)
     return len(sources)
 
 
 def main(argv=None):
     ap = argparse.ArgumentParser(description="Copy the blank build package into a new folder.")
     ap.add_argument("folder", type=Path)
-    ap.add_argument("--name", help="the project's name")
+    ap.add_argument("--name", help="the product's name")
     args = ap.parse_args(argv)
     try:
         count = make(args.folder, args.name)
@@ -52,7 +51,7 @@ def main(argv=None):
         print(f"Nothing copied: {err}")
         return 1
     print(f"Copied {count} files to {args.folder}. Today is {datetime.date.today()}; use that form for dates.")
-    print("Next: fill every '[[fill: ...]]', add cards, then run tools/check_package.py --index in that folder.")
+    print("Next: follow PLAYBOOK.md, fill every '[[fill: ...]]', then run tools/check_package.py in that folder.")
     return 0
 
 

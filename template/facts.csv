@@ -1,0 +1,2 @@
+id,area,fact,basis,source,checked,consequence
+F001,[[fill: area]],[[fill: something true that the builder cannot cheaply derive]],read,[[fill: link or file]],[[fill: YYYY-MM-DD]],[[fill: what it changes in the build]]

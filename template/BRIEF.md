@@ -1,34 +1,55 @@
-# [[fill: project name]]
+# [[fill: product name]]
 
-**Goal:** [[fill: two to four sentences: what it is, who uses it, and what changes for them]]
+## Objective
 
-**Owner agreed to this brief:** waiting
+[[fill: one paragraph. The product, its users, the capability it gives them, and the standard it must reach]]
 
-**What it should feel like to use:** [[fill: one short story of a person using it, start to finish, with real-sounding details]]
+## Deliverable
 
-**The parts and how they connect:** a sketch to show what is meant. Change it if you have a better one.
+| Artifact | Form | Runs on |
+|---|---|---|
+| [[fill: for example installed application, hosted service, library]] | [[fill: exact output]] | [[fill: platform and versions]] |
 
-| Part | What it is for | State today | Must work without |
+## Benchmarks
+
+Products this must match or exceed. Every name here appears in the `benchmark` column of `requirements.csv`.
+
+| Product | Use as | Source and version | Licence |
 |---|---|---|---|
-| [[fill: a name from knowledge/WORDS.md]] | [[fill: its job]] | [[fill: not built, or what exists]] | [[fill: what it must not depend on, or "nothing"]] |
+| [[fill: name, or delete the table and write "None."]] | [[fill: parity target, code source, behaviour reference]] | [[fill: link and commit or version]] | [[fill: licence, and whether code can be reused]] |
 
-**First checks:** [[fill: two or three real things to try early. They are checks, not the size of the product]]
+## System
 
-**Left out, in the owner's words:** [[fill: quote what they said to leave out. If they named nothing, delete this line. Don't fill it with your own ideas]]
+| Area | Responsibility | Interfaces |
+|---|---|---|
+| [[fill: the names used in the area column]] | [[fill: what it must do, not how]] | [[fill: what calls it, what it calls, protocols that are required]] |
 
-**Done when:**
+## Critical scenarios
 
-| # | What must be true | How to prove it | Needs the owner? |
+End-to-end sequences that must pass on the delivered artifact.
+
+| ID | Precondition | Sequence | Expected state |
 |---|---|---|---|
-| 1 | The owner uses it for real work and accepts it | They say so after using it | yes |
-| 2 | [[fill: a result, not a method]] | [[fill: a check that another design could also pass]] | [[fill: yes, no or partly]] |
-| 3 | Things that go wrong are handled: [[fill: the failures that matter here]] | A test for each. Nothing uncertain is reported as done | no |
-| 4 | An agent that sees only this repository can say what it is, build it, test it and use it | Start one with no history and check its work | no |
+| S1 | [[fill: starting state]] | [[fill: actions and events, including an interruption or failure]] | [[fill: observable result and how it is read]] |
 
-**Your job:**
-1. Read this and `GUIDE.md`.
-2. Write `SPEC.md`: the design you chose and why, the interfaces, and a check for each part.
-3. Write `STAGES.md`: your build order. Each stage is useful by itself, ends with everything working, and can be undone. Put something the owner can use early.
-4. Build it stage by stage, to the end.
+## Environment
 
-You own the spec and the stages. Don't shrink the goal to make a stage easier.
+| Item | State |
+|---|---|
+| Build machine | [[fill: OS, tools present, tools absent, what can be installed without asking]] |
+| Runtime target | [[fill: hardware, OS, accounts, services]] |
+| Existing assets | [[fill: code, data, designs in this repository or linked, and their condition]] |
+| Test resources | [[fill: fixtures, test accounts, devices]] |
+
+## Authority
+
+Granted: read and change this repository, install project-local dependencies, run builds and tests, open and merge pull requests.
+[[fill: further grants, such as controlling the desktop, deploying to a named test service, or a spending limit]]
+
+Requires a human decision: spending beyond a grant; credentials or account access; changes outside this repository that are not granted; publishing; deleting data you did not create; changing a `must` requirement.
+
+## Complete when
+
+1. Every `must` row passes its acceptance check on the deliverable, not only in a development build.
+2. Every critical scenario passes on the runtime target.
+3. A fresh agent can build, test and run the product from this repository alone.

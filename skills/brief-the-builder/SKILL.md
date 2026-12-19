@@ -5,11 +5,11 @@ description: Use when someone wants to hand a whole project to an AI coding agen
 
 # Brief the Builder
 
-Prepares a repository that an AI agent can build a whole product from, with no other history.
+Prepare a repository from which a highly capable agent can build a complete product with no other context.
 
-1. **Find the kit.** If this skill sits inside a copy of `brief-the-builder`, use that copy. Otherwise get the latest release of https://github.com/esc-builder/brief-the-builder and say which version you got. If you can't download it, tell the person; don't rebuild it from memory.
-2. **Read its `AGENTS.md`, then follow `PLAYBOOK.md`** from step 1. Step 1 may tell you this is the wrong tool. Believe it.
-3. **Work in the person's own new folder or repository**, made with `tools/new_package.py`. Never in the kit.
-4. **Finish with** the checker passing, a cold read done and its findings fixed, and the person's yes to the goal and to each Fixed card. Say plainly which of these didn't happen.
+1. Use the copy of `brief-the-builder` this skill sits in, or get `main` of https://github.com/esc-builder/brief-the-builder. If neither is available, say so; don't reconstruct it.
+2. Follow its `PLAYBOOK.md` in full, including the audit and cold start.
+3. Create the package outside the kit with `tools/new_package.py`.
+4. Finish with the checker passing, audit findings resolved, and a report under one page. State any step that did not run.
 
-The person decides what they want and what is Fixed. The builder decides the design. You do neither: you ask, check and write it down. Starting the build, spending money and making anything public need the person's own yes.
+Specify the complete product. Add no constraint the owner or an external rule didn't set. Launching, publishing and spending need separate authority.
