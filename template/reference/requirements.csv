@@ -1,0 +1,4 @@
+id,wanted,firmness,part,home
+R01,"The builder writes its own spec, stages and plan from this package",Fixed,project,BRIEF.md
+R02,"The builder pauses once, after its first run, so the owner can look",Fixed,project,AGENTS.md
+R03,"[[fill: one thing the owner asked for, in one line]]",Open,all,BRIEF.md

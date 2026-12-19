@@ -1,0 +1,11 @@
+# Names and words that must never be committed. See tools/check_package.py
+.private-words
+
+__pycache__/
+*.pyc
+.DS_Store
+
+# Files that hold secrets
+.env
+.env.*
+!.env.example

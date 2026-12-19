@@ -1,0 +1,14 @@
+name: Problem or idea
+description: Something in the playbook, template or tools is wrong, unclear or missing.
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, or what did you need?
+      description: For a tool, give the command and its output.
+    validations:
+      required: true
+  - type: textarea
+    id: better
+    attributes:
+      label: What would be better?

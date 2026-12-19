@@ -1,0 +1,10 @@
+id,wanted,firmness,part,home
+R01,"The builder writes its own spec, stages and plan from this package",Fixed,project,BRIEF.md
+R02,"The builder pauses once, after its first run, so the owner can look",Fixed,project,AGENTS.md
+R03,"Rename a whole folder with one command, after showing the plan",Preferred,renaming,BRIEF.md
+R04,"No scan is lost or changed, whatever happens",Fixed,renaming,knowledge/cards/no-scan-is-lost.md
+R05,"Undo brings the old names back",Fixed,renaming,knowledge/cards/no-scan-is-lost.md
+R06,"Nothing from a receipt leaves the computer",Fixed,all,knowledge/cards/receipts-stay-here.md
+R07,"Mark what it isn't sure about and ask",Preferred,"reading, renaming",knowledge/cards/unsure-is-an-answer.md
+R08,"Date first in the name, then shop and total",Preferred,naming,knowledge/cards/names-that-sort.md
+R09,"Read date, shop and total from a phone photo",Open,reading,knowledge/cards/reading-the-scan.md

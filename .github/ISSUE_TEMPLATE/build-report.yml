@@ -1,0 +1,40 @@
+name: Build report
+description: Tell us how a build from a package went, good or bad.
+title: "Build report: "
+body:
+  - type: markdown
+    attributes:
+      value: This is public. Leave out names, private links and account details. Your project can stay unnamed.
+  - type: input
+    id: kind
+    attributes:
+      label: What kind of product, and how far did it get?
+      placeholder: A website with a small database. Finished.
+    validations:
+      required: true
+  - type: input
+    id: builder
+    attributes:
+      label: Kit version, app, model, machine and dates
+      description: The kit version is at the bottom of the package's README.
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened, start to finish?
+    validations:
+      required: true
+  - type: textarea
+    id: helped
+    attributes:
+      label: What in the package helped?
+  - type: textarea
+    id: hurt
+    attributes:
+      label: What was missing, wrong, unclear or in the way?
+    validations:
+      required: true
+  - type: textarea
+    id: numbers
+    attributes:
+      label: Numbers, if you have them
+      description: Cards, requirements and words read first (the checker prints them). Share of usage spent reading and building, cards opened, questions the builder asked.
