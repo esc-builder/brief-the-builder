@@ -12,9 +12,9 @@
 |---|---|---|---|
 | [[fill: a name from knowledge/WORDS.md]] | [[fill: its job]] | [[fill: not built, or what exists]] | [[fill: what it must not depend on, or "nothing"]] |
 
-**First test jobs, named by the owner:** [[fill: two or three small real things it must do early]]
+**First checks:** [[fill: two or three real things to try early. They are checks, not the size of the product]]
 
-**Not in this build:** [[fill: what to leave out, including anything tempting]]
+**Left out, in the owner's words:** [[fill: quote what they said to leave out. If they named nothing, delete this line. Don't fill it with your own ideas]]
 
 **Done when:**
 
@@ -29,7 +29,6 @@
 1. Read this and `GUIDE.md`.
 2. Write `SPEC.md`: the design you chose and why, the interfaces, and a check for each part.
 3. Write `STAGES.md`: your build order. Each stage is useful by itself, ends with everything working, and can be undone. Put something the owner can use early.
-4. Pause once for the owner to look.
-5. Build stage by stage.
+4. Build it stage by stage, to the end.
 
-You own the spec and the stages.
+You own the spec and the stages. Don't shrink the goal to make a stage easier.

@@ -6,8 +6,8 @@ How to turn an idea into a package that an AI agent can build from alone.
 
 | Who | Does |
 |---|---|
-| The owner | Says what they want, agrees the fixed points, looks at the pause, accepts the result |
-| The preparer (a person or an agent) | Collects, checks and writes the package. Doesn't design the product |
+| The owner | Says what they want, agrees the fixed points, accepts the result |
+| The preparer (a person or an agent) | Collects, checks and writes the package. Doesn't design the product, shrink it or add limits to it |
 | The builder (an agent) | Writes the spec and stages, then builds |
 
 **Words used here.** A *repository* is a project folder that keeps its full history, usually on GitHub. `main` is its finished version. A *session* is one chat with an agent. A *card* is one short note about one idea.
@@ -28,14 +28,16 @@ The preparer and the builder should be different sessions. The builder starts wi
 Use their words. Ask about:
 
 - What changes in their day when this exists? Ask for one story, start to finish.
-- What two or three small things should it do first?
+- How complete is it? Is it a first version, or the whole thing? Which products should it match?
 - What would make them stop using it?
 - What must never happen?
-- What is tempting but should be left out?
+- Is there anything they want left out? Nothing is a fine answer.
 - What exists already: code, designs, accounts, machines?
 - Where will it live, under whose account, and who looks after it later?
 - Whose personal details will it hold or show? Could showing them put someone at risk?
 - What can it cost, in money and in their time?
+
+**Every limit needs the owner's words.** Keep the quote beside it. A limit is anything that tells the builder not to, only, first ask or stop. If they didn't say it, leave it out, or list it for them as a suggestion. Your own caution isn't a requirement. Their small examples aren't the size of the product.
 
 If you can't reach the owner, write your best guess, mark its evidence `guess`, and ask before launch.
 
@@ -79,7 +81,8 @@ Keep Fixed short. Each one takes a choice away from the builder for good. Read e
 2. Put private names in a file called `.private-words`, one per line, and run it again. It finds common leaks, not all of them: it can't recognise a phone number or a street address.
 3. **Cold read.** Give the package to a fresh agent with [prompts/cold-read.md](prompts/cold-read.md). It looks for contradictions, orders without reasons, methods dressed as results, and things a builder would have to guess. Expect real findings.
 4. Fix them. If you changed a lot, do another cold read.
-5. Show the owner the brief and the Fixed list. Get a yes, and write in the dates.
+5. Read the owner's first message again beside the brief. Is anything smaller, missing or forbidden that they didn't ask for? Take it out.
+6. Show the owner the brief, the Fixed list and every limit. Get a yes, and write in the dates.
 
 ## 6. Give it its own private repository
 
@@ -101,18 +104,18 @@ If the product goes online, decide who publishes it. Many website hosts publish 
 
 Pick the strongest model you can afford for the first run, because the spec shapes everything after it. Later stages are often fine on a lower setting.
 
-## 8. Start, then look once
+## 8. Start
 
 First message: `Read AGENTS.md and start.` Don't add a long prompt. If you feel you need one, something is missing from the package: put it there.
 
-The builder writes `SPEC.md` and `STAGES.md` and stops. At the pause, check:
+The builder writes `SPEC.md` and `STAGES.md`, then builds. If the owner asked to look first, put a pause in `AGENTS.md` before launch. Whenever you read its plan, check:
 
 - Is this the thing you wanted?
-- Is there something useful early?
+- Is it the whole thing, or a smaller one?
 - What is listed as "not planned", and are you fine with that?
 - Did it change anything Preferred, and is the reason good?
 
-Then say `Looks right. Build stage 1.` or say what to change.
+If something is off, change the repository and tell it.
 
 ## 9. While it builds
 
@@ -136,6 +139,7 @@ Then say `Looks right. Build stage 1.` or say what to change.
 |---|---|---|
 | The builder asks for something in another tool or chat | The package doesn't stand alone | Add it to the repository |
 | It follows a card into a worse design | A method was marked Fixed, or a Preferred card had no reason | Rewrite the card as a result, with its reason |
+| The plan is smaller than what was asked | The preparer added limits, or wrote a first check as if it were the goal | Compare it with the owner's own words and take the extras out |
 | It reads for a long time before starting | Too much in the first four files | Move detail into cards. The checker warns above 3,000 words |
 | It reports success, but the thing doesn't work | It couldn't run the product, or the check was too weak | Change the machine or write a check that can fail |
 | It stops again after you said to build | It isn't sure what it may do alone | Point it at the "Stop and ask only for" list in its `AGENTS.md` |

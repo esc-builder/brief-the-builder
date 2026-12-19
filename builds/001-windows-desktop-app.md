@@ -5,7 +5,7 @@
 - **Builder:** planned: Codex with GPT-6.3 Astra, High
 - **Ran on:** not started
 - **Package size:** 28 cards, 42 requirements, 2,391 words read first
-- **State:** package ready
+- **State:** paused after the spec. The package is being corrected
 
 ## What happened
 
@@ -13,11 +13,13 @@ The package replaced a plan in which the builder would have read a task tracker,
 
 ## What the package got right
 
-Not known yet. Nothing has been built from it.
+The builder could work from the repository alone. Its plan was still wrong, because the package was.
 
 ## What was missing, wrong or in the way
 
-About 20 things were fixed before launch. One fresh agent's cold read and our own checks found them. These five changed the kit:
+**The big one, found after the first run:** the owner asked for a complete desktop assistant. The package described a small job runner. The preparer had added exclusions, approval steps, a pause and a "pick two jobs" gate that the owner never asked for, and the builder planned to them faithfully. The cold read missed it, because it compares the files with each other, not with what the owner said. The kit now asks for the owner's words behind every limit and has no pause unless they want one.
+
+About 20 smaller things were fixed before launch. One fresh agent's cold read and our own checks found them. These five changed the kit:
 
 | What | Cause | Change to the kit |
 |---|---|---|

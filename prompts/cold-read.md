@@ -17,7 +17,8 @@ Open a new session with no history. Give it only the package, and this:
 > 6. Words used without being explained, or one thing with two names.
 > 7. Private details: names, links, paths, account details.
 > 8. An ask in `requirements.csv` whose home doesn't really cover it.
-> 9. Anything you could delete without losing something the builder needs.
+> 9. Every limit: each "not", "only", "first ask", pause, exclusion or smaller first version. List those with no owner's words beside them.
+> 10. Anything you could delete without losing something the builder needs.
 >
 > Say which files you did not read. If an area is clean, say so in one line. Don't invent findings to fill the list.
 
