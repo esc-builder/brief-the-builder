@@ -6,7 +6,7 @@ The builder is assumed to be better than you at design, decomposition and code. 
 
 ## Writing rules
 
-- Specify the product, not the conversation. No quotes, biography, mood, history of decisions, stories or persuasion.
+- Specify the current product and assignment, not the conversation. Keep private source quotes and decision history in the preparer's authorized record; pass only the necessary verified outcomes, permissions, unresolved choices and source provenance. No biography, mood, stories or persuasion.
 - State behaviour as testable fact: actor, condition, result. Give numbers where they exist.
 - One fact in one place. Link, don't repeat.
 - Specify outcomes. Name a method only where it is an external requirement, such as a protocol or platform.
@@ -14,9 +14,9 @@ The builder is assumed to be better than you at design, decomposition and code. 
 
 ## 1. Fix the target
 
-1. Derive the objective, deliverable and runtime from the request. Where it can be read as a smaller or a larger product, take the larger. Examples in a request are instances, not the scope.
-2. Every product named or researched as something to match becomes a benchmark. "Like X, Y and Z" means the union of their capabilities, at the best implementation of each.
-3. Look up everything that can be looked up. Ask the owner only about choices that change what the product is and that evidence can't settle. Ask all of them at once, each with a recommended answer. Continue with the recommendation if no answer comes.
+1. Derive the current objective, deliverable, runtime and extent of work from the request: investigation, design, implementation or a combination. Where plausible readings materially change the outcome, confirm with the owner before binding either. Examples are not automatically scope limitations or requirements. Use this full-product kit only when that is the assignment; a bounded investigation or design does not become a full build just because this template exists.
+2. Treat a named product as a parity target only when the current request establishes that role. Distinguish parity targets, reusable code and research references. Enumerate the agreed parity scope; do not silently import or remove capabilities.
+3. Verify facts and prior decisions against their current applicability. Ask about unresolved choices that materially change scope, deliverable, acceptance or permission; present recommendations as recommendations. No answer is not approval: continue unaffected authorized work, and leave the affected choice open. The builder owns routine engineering choices within the agreed scope.
 
 ## 2. Survey benchmarks and reusable code
 
@@ -37,12 +37,12 @@ Build the capability union first. Then map each capability to the best starting 
 | `area` | A name from the System table |
 | `kind` | `capability` (does), `quality` (how well: speed, reliability, accessibility, security), `constraint` (must not, only) |
 | `strength` | `must`, or `default` when the builder may substitute something better |
-| `origin` | `owner` (the request requires or implies it), `external` (law, platform, licence, protocol), `preparer` (your judgement) |
+| `origin` | `owner` (an explicit current requirement or confirmed applicable decision), `external` (an applicable law, platform, licence or protocol), `preparer` (your judgement or unconfirmed interpretation) |
 | `benchmark` | Products that have it, separated by `;`, or `-` |
 | `start_from` | Best code or design to begin with, or `-` |
 | `acceptance` | Observation on the deliverable that settles it, and that a different design could also pass |
 
-**Constraints reduce the product, so they carry the highest burden.** Include one only if the owner set it or an external rule imposes it. Never add exclusions, approval gates, review stops, reduced first versions, staging orders, or safety limits on your own authority. Where the benchmarks disagree on a behaviour, such as how often to ask for confirmation, require it as a user setting covering the range. Tell the owner about a risk in your report; don't encode it.
+**Constraints reduce the product, so they carry the highest burden.** Include one only if the owner set it or an applicable external rule imposes it. Never add exclusions, approval gates, review stops, reduced first versions, staging orders, or safety limits on your own authority. A current action permission or restriction does not itself define product capability. Where benchmarks disagree, propose a setting or a design choice; do not make it mandatory without applicable authority. Keep genuine security and permission boundaries; record risks and unresolved choices in the report.
 
 Cover failure behaviour as capabilities: interruption, restart, lost connection, concurrent use, stale state, partial completion, upgrade and removal.
 
@@ -58,7 +58,7 @@ Cover failure behaviour as capabilities: interruption, restart, lost connection,
 
 - **Critical scenarios** cross several areas, include an interruption or fault, and state how the final state is read. Together they touch every area.
 - **Environment** is inspected, not remembered: tools present and absent, versions, accounts, test resources.
-- **Authority** grants as much as the owner has allowed, in terms the builder can act on. Anything left out becomes an interruption later.
+- **Authority** lists actual applicable grants and exclusions in terms the builder can act on. Do not extend them from a previous project, a template, an approval of an AI-authored artifact or silence. Record the exact owner decision or applicable external source privately where appropriate; a missing material permission remains unresolved.
 
 ## 6. Assemble
 
@@ -72,7 +72,7 @@ Fill every `[[fill: ...]]`. Put source material in `reference/`. The result stan
 
 1. `python3 tools/check_package.py` reports no problems.
 2. **Completeness audit.** Give a fresh agent the original request, the list of benchmarks and the package, with [audit.md](audit.md). Most serious package failures are invisible from inside the package, because its files agree with each other about the wrong product. Resolve every finding.
-3. **Cold start.** Give a second fresh agent only the package. Ask for its architecture, first integration risk, build sequence and open questions. Every question is missing content. A plan smaller than the target is a defect in the package.
+3. **Cold start.** Give a second fresh agent only the package. Ask for its understood current outcome, architecture, first integration risk, build sequence and unresolved choices. Legitimate material ambiguity or missing permission is a reason to clarify, not a package defect to be filled by guessing. Compare the understood outcome with the agreed scope, whether larger or smaller.
 4. Report to the owner in under a page: what will be built, benchmarks covered, anything infeasible with evidence, assumptions left, authority the builder still lacks.
 
 ## 8. Launch and continue
@@ -80,5 +80,5 @@ Fill every `[[fill: ...]]`. Put source material in `reference/`. The result stan
 - Run the builder where it can execute the deliverable: a Windows application on Windows, an iOS application on a Mac. Elsewhere, checks stay `not run`.
 - Use the strongest model available. Set `STATUS.md` to `State: ready`. First message: `Read AGENTS.md and build.`
 - To continue in a new session: `Read AGENTS.md and STATUS.md and continue.`
-- Corrections go into the package, not only into chat. When the target changes, update `BRIEF.md`, `requirements.csv` and any plan the builder has written in the same commit, so no document describes the old product.
+- Corrections go into the current package, not only into chat. When the target changes, reconcile `BRIEF.md`, `requirements.csv`, `STATUS.md`, and any plan or startup pointer; mark older plans as historical rather than silently carrying them into the new target. Identify the governing revision. Delivery is not evidence of the receiver's use or the product's acceptance.
 - Before publishing the repository: `python3 tools/check_package.py --history`.

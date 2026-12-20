@@ -2,7 +2,7 @@
 
 ## Objective
 
-[[fill: one paragraph. The product, its users, the capability it gives them, and the standard it must reach]]
+[[fill: current agreed product or assignment, users, intended outcome, and standard; distinguish investigation, design and implementation. Name material scope still unresolved rather than silently choosing it.]]
 
 ## Deliverable
 
@@ -43,10 +43,9 @@ End-to-end sequences that must pass on the delivered artifact.
 
 ## Authority
 
-Granted: read and change this repository, install project-local dependencies, run builds and tests, open and merge pull requests.
-[[fill: further grants, such as controlling the desktop, deploying to a named test service, or a spending limit]]
+Granted: [[fill: exact applicable actions and objects the owner authorized, such as reading or changing this repository, installing project-local dependencies, building/testing, opening or merging PRs, controlling the desktop, or a named deployment. Do not infer any grant from the template.]]
 
-Requires a human decision: spending beyond a grant; credentials or account access; changes outside this repository that are not granted; publishing; deleting data you did not create; changing a `must` requirement.
+Requires a human decision: unresolved material changes to outcome, scope or acceptance; spending beyond a grant; credentials or account access; changes not granted; publishing; deleting data you did not create; changing a `must` requirement. Continue unaffected authorized work.
 
 ## Complete when
 
