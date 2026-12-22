@@ -81,4 +81,8 @@ Fill every `[[fill: ...]]`. Put source material in `reference/`. The result stan
 - Use the strongest model available. Set `STATUS.md` to `State: ready`. First message: `Read AGENTS.md and build.`
 - To continue in a new session: `Read AGENTS.md and STATUS.md and continue.`
 - Corrections go into the current package, not only into chat. When the target changes, reconcile `BRIEF.md`, `requirements.csv`, `STATUS.md`, and any plan or startup pointer; mark older plans as historical rather than silently carrying them into the new target. Identify the governing revision. Delivery is not evidence of the receiver's use or the product's acceptance.
+- Work items come from requirements without evidence. A review finding becomes a work item when it names the requirement it protects.
+- Ask the owner once, as one list, for every input the build depends on (accounts, lists, data rights), before the dependent work.
+- Run acceptance checks in CI or a second agent's session as well. A builder's own report is `reported`.
+- A product that keeps running documents its operation in the repository: what runs where, how to reach it, release, roll back and restore, and the names of everything kept outside the repository. Run the progress audit in [audit.md](audit.md) before a change of builder.
 - Before publishing the repository: `python3 tools/check_package.py --history`.

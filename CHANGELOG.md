@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Progress audit for a build under way ([audit.md](audit.md)), four launch-and-continue lines in the playbook, and build record 002.
+
 ## v0.2.0 (2026-12-19)
 
 Rebuilt as a specification for a highly capable agent. Packages from v0.1.0 need converting.
